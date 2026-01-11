@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHATSAPP NUMBER ACTIVATION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a2a 0%, #121233 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(22, 22, 44, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 100, 255, 0.3);
+            border: 1px solid #334;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* STYLE FOTO PROFIL BULAT */
+        .profile-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #2d6ef0;
+            box-shadow: 0 0 25px rgba(45, 110, 240, 0.5),
+                        inset 0 0 20px rgba(0, 0, 0, 0.3);
+            margin: 0 auto 20px;
+            display: block;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(45, 110, 240, 0.7),
+                        0 0 50px rgba(45, 110, 240, 0.3),
+                        inset 0 0 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Efek glow lingkaran di belakang foto */
+        .profile-photo-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .profile-photo-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45, 110, 240, 0.2) 0%, rgba(45, 110, 240, 0) 70%);
+            z-index: 1;
+            animation: pulse 3s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { width: 145px; height: 145px; opacity: 0.3; }
+            100% { width: 155px; height: 155px; opacity: 0.6; }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #2d6ef0;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4a8eff, transparent);
+        }
+        
+        .title {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #4a8eff, #2d6ef0, #1a4fc8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            letter-spacing: 1.5px;
+            text-shadow: 0 5px 15px rgba(45, 110, 240, 0.2);
+        }
+        
+        .title i {
+            font-size: 2.6rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .subtitle {
+            color: #aaa;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .highlight {
+            color: #4a8eff;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(74, 142, 255, 0.3);
+        }
+        
+        .brand {
+            color: #4a8eff;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            text-transform: uppercase;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 5px rgba(74, 142, 255, 0.5); }
+            to { text-shadow: 0 0 15px rgba(74, 142, 255, 0.8); }
+        }
+        
+        .creator-credit {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: rgba(45, 110, 240, 0.1);
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid rgba(45, 110, 240, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .creator-credit:hover {
+            background: rgba(45, 110, 240, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .creator-credit a {
+            color: #6ea3ff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        
+        .creator-credit a:hover {
+            color: #4a8eff;
+        }
+        
+        .activation-section {
+            background: rgba(30, 30, 60, 0.9);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #445;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activation-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2d6ef0, #4a8eff, #2d6ef0);
+        }
+        
+        .activation-section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(45, 110, 240, 0.2);
+            border-color: #2d6ef0;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .section-title i {
+            color: #4a8eff;
+            font-size: 1.7rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .input-label i {
+            color: #4a8eff;
+        }
+        
+        .number-input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(15, 15, 35, 0.9);
+            border: 2px solid #445;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-align: center;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        
+        .number-input:focus {
+            outline: none;
+            border-color: #4a8eff;
+            box-shadow: 0 0 0 4px rgba(74, 142, 255, 0.15);
+            background: rgba(10, 10, 30, 0.95);
+        }
+        
+        .number-input::placeholder {
+            color: #888;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: normal;
+        }
+        
+        .preview-area {
+            width: 100%;
+            min-height: 200px;
+            padding: 22px;
+            background: rgba(15, 15, 35, 0.9);
+            border: 2px solid #445;
+            border-radius: 12px;
+            color: #e0e0e0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .preview-area:focus {
+            outline: none;
+            border-color: #4a8eff;
+            box-shadow: 0 0 0 4px rgba(74, 142, 255, 0.15);
+            background: rgba(10, 10, 30, 0.95);
+        }
+        
+        .highlight-number {
+            color: #4a8eff;
+            font-weight: 700;
+            background: rgba(45, 110, 240, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(45, 110, 240, 0.3);
+        }
+        
+        .preview-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-top: 25px;
+        }
+        
+        .preview-label i {
+            color: #4a8eff;
+        }
+        
+        .email-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(40, 40, 70, 0.7);
+            border-radius: 10px;
+            border: 1px solid #445;
+        }
+        
+        .email-destination {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #4a8eff;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .email-address {
+            background: rgba(45, 110, 240, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(45, 110, 240, 0.4);
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+        
+        .action-area {
+            text-align: center;
+            margin: 35px 0;
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, #2d6ef0, #1a4fc8, #0d3aa3);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(45, 110, 240, 0.4);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .send-btn:hover {
+            background: linear-gradient(135deg, #4a8eff, #2d6ef0, #1a4fc8);
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(74, 142, 255, 0.5);
+            letter-spacing: 1.2px;
+        }
+        
+        .send-btn:hover::before {
+            left: 100%;
+        }
+        
+        .send-btn:active {
+            transform: translateY(-3px) scale(1.01);
+        }
+        
+        .instructions {
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 25px;
+            border-left: 5px solid #4a8eff;
+        }
+        
+        .instructions h4 {
+            color: #4a8eff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 22px;
+            color: #aaa;
+            line-height: 1.7;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .instructions strong {
+            color: #ccc;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #334;
+            color: #777;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer i {
+            color: #4a8eff;
+            font-size: 1rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            animation: slideInRight 0.6s, fadeOut 0.6s 3s forwards;
+            max-width: 400px;
+        }
+        
+        .error-notification {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+        }
+        
+        .info-notification {
+            background: linear-gradient(135deg, #2d6ef0, #1a4fc8);
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(30px); }
+        }
+        
+        .format-hint {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #888;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .profile-photo {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .profile-photo-container::before {
+                width: 125px;
+                height: 125px;
+            }
+            
+            @keyframes pulse {
+                0% { width: 125px; height: 125px; opacity: 0.3; }
+                100% { width: 135px; height: 135px; opacity: 0.6; }
+            }
+            
+            .send-btn {
+                width: 100%;
+                padding: 18px;
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+            
+            .email-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- FOTO PROFIL BULAT DI SINI -->
+            <div class="profile-photo-container">
+                <img src="https://e.top4top.io/p_3663p50gk0.jpg" 
+                     alt="Profile Photo" 
+                     class="profile-photo"
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/130/1a1a33/2d6ef0?text=WA+ACTIVATE'">
+            </div>
+            
+            <div class="title">
+                <i class="fab fa-whatsapp"></i>
+                AUTO BANDING BY @PRIFQI
+                <i class="fas fa-key"></i>
+            </div>
+            <div class="subtitle">
+                Kirim permintaan aktivasi nomor ke <span class="highlight">WhatsApp Support</span> secara otomatis
+            </div>
+            <div class="brand">Banding Activation Tool</div>
+            
+            <div class="creator-credit">
+                <a href="#" target="_blank">
+                    <i class="fas fa-user-circle"></i>
+                    Created by: Free Number Team
+                </a>
+            </div>
+        </div>
+        
+        <div class="activation-section">
+            <div class="section-title">
+                <i class="fas fa-mobile-alt"></i>
+                MASUKKAN NOMOR WHATSAPP
+            </div>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-phone"></i>
+                    NOMOR WHATSAPP YANG INGIN DIAKTIFKAN
+                </div>
+                <input type="text" id="nomorWhatsApp" class="number-input" 
+                       placeholder="Contoh: +6281234567890 atau 081234567890"
+                       maxlength="20">
+                <div class="format-hint">
+                    <i class="fas fa-info-circle"></i> Masukkan nomor dengan kode negara (contoh: +62) atau tanpa
+                </div>
+            </div>
+            
+            <div class="preview-label">
+                <i class="fas fa-eye"></i>
+                PREVIEW EMAIL YANG AKAN DIKIRIM
+            </div>
+            <div class="preview-area" id="previewEmail">
+                Hello WhatsApp Support,
+
+requests activation for the number: <span class="highlight-number">[MASUKKAN NOMOR]</span>. 
+
+Details: The user reports that verification returns 'number cannot be registered'. Please reactivate my number so it can be verified.
+
+Best regard,
+Sakuraa
+            </div>
+            
+            <div class="email-info">
+                <div class="email-destination">
+                    <i class="fas fa-envelope"></i>
+                    <span>EMAIL TUJUAN:</span>
+                    <div class="email-address">support@support.whatsapp.com</div>
+                </div>
+                <div style="color: #aaa; font-size: 0.9rem;">
+                    <i class="fas fa-check-circle"></i> Auto-generate saat diketik
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-area">
+            <a id="linkKirim" class="send-btn">
+                <i class="fas fa-paper-plane"></i>
+                KIRIM PERMINTAAN AKTIVASI
+                <i class="fas fa-external-link-alt"></i>
+            </a>
+            
+            <div class="instructions">
+                <h4><i class="fas fa-info-circle"></i> CARA PENGGUNAAN:</h4>
+                <ul>
+                    <li><strong>1.</strong> Masukkan nomor WhatsApp yang ingin diaktifkan</li>
+                    <li><strong>2.</strong> Preview email akan otomatis terupdate dengan nomor Anda</li>
+                    <li><strong>3.</strong> Klik tombol "KIRIM PERMINTAAN AKTIVASI"</li>
+                    <li><strong>4.</strong> Aplikasi email default akan terbuka otomatis</li>
+                    <li><strong>5.</strong> Subjek & isi email sudah terisi dengan nomor Anda</li>
+                    <li><strong>6.</strong> Tekan <strong>SEND</strong> untuk mengirim ke WhatsApp Support</li>
+                    <li><strong>7.</strong> Tunggu konfirmasi dari WhatsApp (biasanya 1-3 menit)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-shield-alt"></i> WhatsApp Activation Request Tool</p>
+            <p><i class="far fa-copyright"></i> 2026 - Free Numbar Team</p>
+            <p><i class="fas fa-exclamation-triangle"></i> Hanya untuk permintaan aktivasi yang sah</p>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Email berhasil dibuat!</span>
+    </div>
+
+    <script>
+        // EMAIL TUJUAN TUNGGAL
+        const EMAIL_TUJUAN = 'support@support.whatsapp.com';
+        
+        // Template pesan email
+        const EMAIL_TEMPLATE = `Hello WhatsApp Support,
+
+requests activation for the number: {NOMOR}. 
+
+Details: The user reports that verification returns 'number cannot be registered'. Please reactivate my number so it can be verified.
+
+Best regard,
+Sakuraa`;
+        
+        // Subjek email
+        const EMAIL_SUBJEK = 'requests activation for the number';
+        
+        // Fungsi untuk format nomor
+        function formatNomorWhatsApp(nomor) {
+            // Hapus semua karakter non-digit kecuali tanda +
+            let cleaned = nomor.replace(/[^\d+]/g, '');
+            
+            // Jika tidak diawali dengan +, tambahkan +62 untuk Indonesia
+            if (!cleaned.startsWith('+')) {
+                // Jika diawali dengan 0, ganti dengan +62
+                if (cleaned.startsWith('0')) {
+                    cleaned = '+62' + cleaned.substring(1);
+                } 
+                // Jika diawali dengan 62, tambahkan +
+                else if (cleaned.startsWith('62')) {
+                    cleaned = '+' + cleaned;
+                }
+                // Jika hanya angka tanpa kode negara, asumsikan Indonesia
+                else if (/^\d+$/.test(cleaned)) {
+                    cleaned = '+62' + cleaned;
+                }
+            }
+            
+            return cleaned;
+        }
+        
+        // Fungsi untuk validasi nomor
+        function validasiNomor(nomor) {
+            if (!nomor || nomor.trim().length === 0) {
+                return { valid: false, message: 'Nomor WhatsApp tidak boleh kosong' };
+            }
+            
+            const formatted = formatNomorWhatsApp(nomor);
+            
+            // Minimal panjang nomor dengan kode negara
+            if (formatted.length < 10) {
+                return { valid: false, message: 'Nomor WhatsApp terlalu pendek' };
+            }
+            
+            // Harus mengandung hanya angka dan +
+            if (!/^\+[\d]+$/.test(formatted)) {
+                return { valid: false, message: 'Format nomor tidak valid' };
+            }
+            
+            return { valid: true, formatted: formatted };
+        }
+        
+        // Fungsi untuk update preview email
+        function updatePreviewEmail() {
+            const nomorInput = document.getElementById('nomorWhatsApp').value;
+            const previewArea = document.getElementById('previewEmail');
+            
+            if (nomorInput.trim().length === 0) {
+                // Reset ke template awal
+                previewArea.innerHTML = `Hello WhatsApp Support,
+
+requests activation for the number: <span class="highlight-number">[MASUKKAN NOMOR]</span>. 
+
+Details: The user reports that verification returns 'number cannot be registered'. Please reactivate my number so it can be verified.
+
+Best regard,
+Sakuraa`;
+                return;
+            }
+            
+            const validation = validasiNomor(nomorInput);
+            let nomorFormatted = nomorInput;
+            
+            if (validation.valid) {
+                nomorFormatted = validation.formatted;
+            }
+            
+            // Ganti placeholder dengan nomor yang diformat
+            const emailContent = EMAIL_TEMPLATE.replace('{NOMOR}', `<span class="highlight-number">${nomorFormatted}</span>`);
+            previewArea.innerHTML = emailContent;
+        }
+        
+        // Fungsi untuk update link email
+        function updateEmailLink() {
+            const nomorInput = document.getElementById('nomorWhatsApp').value;
+            const validation = validasiNomor(nomorInput);
+            
+            if (!validation.valid || nomorInput.trim().length === 0) {
+                // Nonaktifkan tombol jika nomor tidak valid
+                const tombolKirim = document.getElementById('linkKirim');
+                tombolKirim.setAttribute('href', '#');
+                tombolKirim.style.opacity = '0.6';
+                tombolKirim.style.cursor = 'not-allowed';
+                tombolKirim.innerHTML = '<i class="fas fa-paper-plane"></i> MASUKKAN NOMOR TERLEBIH DAHULU <i class="fas fa-exclamation-circle"></i>';
+                tombolKirim.style.background = 'linear-gradient(135deg, #666, #444, #222)';
+                return;
+            }
+            
+            const nomorFormatted = validation.formatted;
+            
+            // Buat body email
+            const emailBody = EMAIL_TEMPLATE.replace('{NOMOR}', nomorFormatted);
+            const encodedBody = encodeURIComponent(emailBody);
+            const encodedSubjek = encodeURIComponent(EMAIL_SUBJEK + ': ' + nomorFormatted);
+            
+            // Buat link mailto
+            const mailtoLink = `mailto:${EMAIL_TUJUAN}?subject=${encodedSubjek}&body=${encodedBody}`;
+            
+            // Update link tombol
+            const tombolKirim = document.getElementById('linkKirim');
+            tombolKirim.setAttribute('href', mailtoLink);
+            tombolKirim.style.opacity = '1';
+            tombolKirim.style.cursor = 'pointer';
+            tombolKirim.innerHTML = '<i class="fas fa-paper-plane"></i> KIRIM PERMINTAAN AKTIVASI <i class="fas fa-external-link-alt"></i>';
+            tombolKirim.style.background = 'linear-gradient(135deg, #2d6ef0, #1a4fc8, #0d3aa3)';
+        }
+        
+        // Event listener untuk input nomor
+        document.getElementById('nomorWhatsApp').addEventListener('input', function() {
+            // Format nomor secara real-time
+            const cursorPos = this.selectionStart;
+            const originalLength = this.value.length;
+            
+            const validation = validasiNomor(this.value);
+            if (validation.valid && this.value.trim().length > 0) {
+                this.value = validation.formatted;
+                
+                // Pertahankan posisi kursor
+                const newLength = this.value.length;
+                const lengthDiff = newLength - originalLength;
+                this.setSelectionRange(cursorPos + lengthDiff, cursorPos + lengthDiff);
+            }
+            
+            // Update preview dan link
+            updatePreviewEmail();
+            updateEmailLink();
+            
+            // Efek visual saat mengetik
+            if (this.value.length > 0) {
+                this.style.borderColor = '#4a8eff';
+                this.style.boxShadow = '0 0 0 3px rgba(74, 142, 255, 0.1)';
+            } else {
+                this.style.borderColor = '#445';
+                this.style.boxShadow = 'none';
+            }
+        });
+        
+        // Validasi sebelum mengirim
+        document.getElementById('linkKirim').addEventListener('click', function(e) {
+            const nomorInput = document.getElementById('nomorWhatsApp').value;
+            const validation = validasiNomor(nomorInput);
+            
+            if (!validation.valid || nomorInput.trim().length === 0) {
+                e.preventDefault();
+                showNotification('⚠️ Masukkan nomor WhatsApp yang valid!', true);
+                
+                // Fokus ke input nomor
+                document.getElementById('nomorWhatsApp').focus();
+                document.getElementById('nomorWhatsApp').style.animation = 'shake 0.5s';
+                
+                setTimeout(() => {
+                    document.getElementById('nomorWhatsApp').style.animation = '';
+                }, 500);
+                
+                return false;
+            }
+            
+            // Sukses, buka email client
+            showNotification(`✅ Email client terbuka! Permintaan aktivasi untuk ${validation.formatted} siap dikirim.`, false);
+            
+            // Log untuk debugging
+            console.log('Nomor:', validation.formatted);
+            console.log('Email tujuan:', EMAIL_TUJUAN);
+        });
+        
+        // Fungsi untuk show notification
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            
+            if (isError) {
+                notification.className = 'notification error-notification';
+                notification.querySelector('i').className = 'fas fa-exclamation-circle';
+            } else {
+                notification.className = 'notification info-notification';
+                notification.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3500);
+        }
+        
+        // Auto-save ke localStorage
+        function autoSave() {
+            const data = {
+                nomor: document.getElementById('nomorWhatsApp').value,
+                timestamp: new Date().getTime()
+            };
+            localStorage.setItem('whatsappActivationData', JSON.stringify(data));
+        }
+        
+        // Load dari localStorage
+        function loadSavedData() {
+            const saved = localStorage.getItem('whatsappActivationData');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if (data.nomor) {
+                        document.getElementById('nomorWhatsApp').value = data.nomor;
+                        updatePreviewEmail();
+                        updateEmailLink();
+                        showNotification('Nomor sebelumnya berhasil dimuat', false);
+                    }
+                } catch (e) {
+                    console.log('Tidak ada data tersimpan');
+                }
+            }
+        }
+        
+        // Event untuk auto-save
+        document.getElementById('nomorWhatsApp').addEventListener('input', autoSave);
+        
+        // Load saved data on page load
+        window.addEventListener('load', function() {
+            loadSavedData();
+            
+            // Set initial preview
+            updatePreviewEmail();
+            updateEmailLink();
+            
+            // Animasi elemen
+            const elements = document.querySelectorAll('.activation-section, .instructions');
+            elements.forEach((el, index) => {
+                el.style.animationDelay = `${(index + 1) * 0.2}s`;
+            });
+        });
+        
+        // Clear saved data dengan Ctrl+Shift+Del
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'Delete') {
+                if (confirm('Hapus nomor yang tersimpan?')) {
+                    localStorage.removeItem('whatsappActivationData');
+                    document.getElementById('nomorWhatsApp').value = '';
+                    updatePreviewEmail();
+                    updateEmailLink();
+                    showNotification('Data berhasil dihapus', false);
+                }
+            }
+        });
+        
+        // Tambahkan style untuk efek getar
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            
+            .creator-credit a:hover i {
+                animation: bounce 0.5s;
+            }
+            
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-3px); }
+            }
+            
+            /* Scrollbar styling untuk preview area */
+            .preview-area::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            .preview-area::-webkit-scrollbar-track {
+                background: rgba(30, 30, 50, 0.5);
+                border-radius: 4px;
+            }
+            
+            .preview-area::-webkit-scrollbar-thumb {
+                background: #4a8eff;
+                border-radius: 4px;
+            }
+            
+            .preview-area::-webkit-scrollbar-thumb:hover {
+                background: #2d6ef0;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Auto-focus ke input nomor saat halaman dimuat
+        setTimeout(() => {
+            document.getElementById('nomorWhatsApp').focus();
+        }, 500);
+        
+        // Contoh nomor saat diklik dua kali pada input
+        document.getElementById('nomorWhatsApp').addEventListener('dblclick', function() {
+            if (!this.value.trim()) {
+                this.value = '+6281234567890';
+                updatePreviewEmail();
+                updateEmailLink();
+                showNotification('Contoh nomor dimasukkan', false);
+            }
+        });
+    </script>
+</body>
+</html>
